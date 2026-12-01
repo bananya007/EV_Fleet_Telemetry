@@ -2,4 +2,4 @@
 venv/
 __pycache__/
 *.pyc
-DESIGN_DECISIONS.md
+.DS_Store

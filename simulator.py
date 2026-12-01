@@ -14,7 +14,7 @@ producer = Producer({
 
 def delivery_report(err, msg):
     if err is not None:
-        print(f' Delivery failed for {msg.key().decose("utf-8")}: {err}')
+        print(f' Delivery failed for {msg.key().decode("utf-8")}: {err}')
         
 class Vehicle:
     def __init__(self, vehicle_id):

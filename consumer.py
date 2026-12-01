@@ -84,10 +84,10 @@ if __name__ == '__main__':
     topic = 'fleet-telemetry-raw'
     consumer.subscribe([topic])
 
-    print(f'Raw telemetry consumer started')
+    print('Raw telemetry consumer started')
     print(f'  Reading from: {topic}')
     print(f'  Writing to:   fleet_telemetry_raw on AWS RDS ({DB_CONFIG["host"]})')
-    print(f'  Press Ctrl+C to stop\n')
+    print('  Press Ctrl+C to stop\n')
 
     messages_processed = 0
 

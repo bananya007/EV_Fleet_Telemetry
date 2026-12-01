@@ -2,7 +2,7 @@ from confluent_kafka import Consumer, Producer
 import json
 import psycopg2
 import os
-from datetime import datetime, timezone
+from datetime import datetime
 from dotenv import load_dotenv
 
 
@@ -163,13 +163,13 @@ if __name__ == '__main__':
 
     consumer.subscribe([input_topic])
 
-    print(f'Anomaly detector started')
+    print('Anomaly detector started')
     print(f'  Reading from:  {input_topic}')
     print(f'  Writing to:    {output_topic}')
     print(f'  Thresholds:    speed>{SPEED_THRESHOLD}km/h  '
           f'temp>{MOTOR_TEMP_THRESHOLD}°C  '
           f'drain>{BATTERY_DRAIN_THRESHOLD}%/min')
-    print(f'  Press Ctrl+C to stop\n')
+    print('  Press Ctrl+C to stop\n')
 
     messages_processed = 0
     alerts_fired = 0
@@ -219,7 +219,7 @@ if __name__ == '__main__':
                       f'{alerts_fired} alerts fired')
 
     except KeyboardInterrupt:
-        print(f'\nStopping anomaly detector.')
+        print('\nStopping anomaly detector.')
         print(f'  Messages processed: {messages_processed}')
         print(f'  Alerts fired: {alerts_fired}')
 

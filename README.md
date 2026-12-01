@@ -31,7 +31,7 @@ Kafka topic: fleet-telemetry-raw
       │
       ├─────────────────────────────────┐
       ▼                                 ▼
-consumer.py                      anomly_detector.py
+consumer.py                      anomaly_detector.py
       │                                 │
       ▼                                 ├───────────────────────────┐
 fleet_telemetry_raw (RDS)                ▼                           ▼
@@ -47,7 +47,7 @@ Airflow DAG: fleet_daily_summary  (runs once a day)
       └─ compute_reliability_metrics ────► fleet_reliability_metrics (RDS)
 ```
 
-There are two independent paths once data leaves Kafka. The top path is real time: `anomly_detector.py` reacts to every single reading the instant it arrives, publishing alerts to Kafka for any live consumer, while also writing the same alert into `fleet_anomaly_alerts` for later analysis. The bottom path is batch: `consumer.py` persists every raw reading into RDS continuously, and once a day the Airflow DAG rolls that raw data up into a daily summary, then rolls 7 days of daily summaries up into a reliability score per vehicle.
+There are two independent paths once data leaves Kafka. The top path is real time: `anomaly_detector.py` reacts to every single reading the instant it arrives, publishing alerts to Kafka for any live consumer, while also writing the same alert into `fleet_anomaly_alerts` for later analysis. The bottom path is batch: `consumer.py` persists every raw reading into RDS continuously, and once a day the Airflow DAG rolls that raw data up into a daily summary, then rolls 7 days of daily summaries up into a reliability score per vehicle.
 
 ## Data Lineage
 
@@ -102,7 +102,7 @@ One row per vehicle, computed over a rolling 7 day window. Built by summarizing 
 2. Start Kafka: `docker compose -f docker-compose.yml up -d`
 3. Create the Kafka topics: `python setup_topics.py`
 4. Create the database schema: `python setup_database.py`
-5. Start the streaming layer, each in its own terminal: `python simulator.py`, `python consumer.py`, `python anomly_detector.py`
+5. Start the streaming layer, each in its own terminal: `python simulator.py`, `python consumer.py`, `python anomaly_detector.py`
 6. Start Airflow: `docker compose -f docker-compose.airflow.yml up -d`
 7. Open the Airflow UI at `http://localhost:8085` (`admin` / `admin`), unpause `fleet_daily_summary`, and trigger it
 8. Explore the results with the queries in `root_cause_queries.sql`

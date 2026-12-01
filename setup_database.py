@@ -44,7 +44,7 @@ def setup_database():
     ''')
     print('  ✓ fleet_telemetry_raw')
 
-    # ── Anomaly alerts, written by anomly_detector.py ──
+    # ── Anomaly alerts, written by anomaly_detector.py ──
     cur.execute('''
         CREATE TABLE IF NOT EXISTS fleet_anomaly_alerts (
             alert_id        SERIAL PRIMARY KEY,

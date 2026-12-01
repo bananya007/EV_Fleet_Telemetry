@@ -33,7 +33,7 @@ dag = DAG(
     description='Daily summary of fleet metrics and at-risk vehicle flagging',
     schedule_interval='@daily',
     start_date=datetime(2026, 6, 26),
-    catchup=True,
+    catchup=False,
     tags=['fleet', 'kafka', 'streaming']
 )
 
